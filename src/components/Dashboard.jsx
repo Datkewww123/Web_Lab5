@@ -1,25 +1,21 @@
-import { useState, useCallback } from "react";
-import LargeList from "./LargeList";
+import { useState } from "react";
 
-export default function Dashboard({ items }) {
+export default function Dashboard() {
   const [theme, setTheme] = useState("light");
-
-  const handleDelete = useCallback((id) => {
-    console.log("Delete item", id);
-  }, []);
 
   return (
     <div>
-      <button onClick={() =>
-        setTheme(theme === "light" ? "dark" : "light")
-      }>
+      <h2>Dashboard</h2>
+
+      <p>Current theme: {theme}</p>
+
+      <button
+        onClick={() =>
+          setTheme(theme === "light" ? "dark" : "light")
+        }
+      >
         Toggle Theme
       </button>
-
-      <LargeList
-        items={items}
-        onDelete={handleDelete}
-      />
     </div>
   );
 }

@@ -1,10 +1,32 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import Modal from "../components/Modal/Modal";
 
-export default function AdminPanel() {
+function AdminPanel() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <div>
-      <h2>Admin Panel</h2>
-      <Link to="/">← Back to Home</Link>
+    <div
+      style={{ padding: 40 }}
+      onClick={() => console.log("Parent clicked")}
+    >
+      <h1>Admin Panel</h1>
+
+      <button onClick={() => setOpen(true)}>
+        Open Modal
+      </button>
+
+      {open && (
+        <Modal onClose={() => setOpen(false)}>
+          <h2>Portal Modal</h2>
+          <p>This modal is rendered using React Portal.</p>
+
+          <button onClick={() => alert("Clicked inside modal")}>
+            Click inside modal
+          </button>
+        </Modal>
+      )}
     </div>
   );
 }
+
+export default AdminPanel;
